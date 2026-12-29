@@ -1,0 +1,38 @@
+<svg viewBox="0 0 1196 190" width="1196" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+<rect width="1196" height="190" fill="#ffffff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/></marker></defs>
+<rect x="8" y="10" width="212" height="170" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="114.0" y="40.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8" >1. Forward kinematics</text>
+<text x="114.0" y="72.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >SCARA (q1, q2, q4) -&gt; (x, y, z)</text>
+<text x="114.0" y="98.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >Ned (q1, q2, q3) -&gt; (x, y, z)</text>
+<text x="114.0" y="124.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >Checked against Webots TCP:</text>
+<text x="114.0" y="150.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >SCARA 0.12 mm, Ned 0.43 mm</text>
+<line x1="222" y1="95.0" x2="246" y2="95.0" stroke="#1e3a8a" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="250" y="10" width="212" height="170" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+<text x="356.0" y="40.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#15803d" >2. Datasets</text>
+<text x="356.0" y="72.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >Elbow-up: elbow joint &gt; 0</text>
+<text x="356.0" y="98.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >Joints normalised to [-1, 1]</text>
+<text x="356.0" y="124.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >Nested 1k / 5k / 20k per arm</text>
+<text x="356.0" y="150.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >80/20 train/val + 1k test</text>
+<line x1="464" y1="95.0" x2="488" y2="95.0" stroke="#1e3a8a" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="492" y="10" width="212" height="170" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+<text x="598.0" y="40.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#b45309" >3. Shared network</text>
+<text x="598.0" y="72.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >In: [is_scara, is_ned, x, y, z]</text>
+<text x="598.0" y="98.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >Hidden: 256 - 256 - 128 (ReLU)</text>
+<text x="598.0" y="124.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >Out: q1n, q2n, q3n in [-1, 1]</text>
+<text x="598.0" y="150.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >Adam, MSE, 3 model sizes</text>
+<line x1="706" y1="95.0" x2="730" y2="95.0" stroke="#1e3a8a" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="734" y="10" width="212" height="170" rx="10" fill="#ffffff" stroke="#7e22ce" stroke-width="2.5"/>
+<text x="840.0" y="40.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#7e22ce" >4. De-normalise</text>
+<text x="840.0" y="72.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >q = qmin + (qn + 1)/2 · Δq</text>
+<text x="840.0" y="98.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >SCARA: rad, rad, m</text>
+<text x="840.0" y="124.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >Ned: rad, rad, rad</text>
+<text x="840.0" y="150.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >-&gt; motor commands</text>
+<line x1="948" y1="95.0" x2="972" y2="95.0" stroke="#1e3a8a" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="976" y="10" width="212" height="170" rx="10" fill="#ffffff" stroke="#be123c" stroke-width="2.5"/>
+<text x="1082.0" y="40.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#be123c" >5. Evaluation</text>
+<text x="1082.0" y="72.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >Analytical FK</text>
+<text x="1082.0" y="98.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >1,000 test targets / arm</text>
+<text x="1082.0" y="124.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >Webots simulation</text>
+<text x="1082.0" y="150.0" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#0f172a" >first 100 test targets / arm</text>
+</svg>
